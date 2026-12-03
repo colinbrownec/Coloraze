@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://b06sqwk0fhhrh"]
+
+[ext_resource type="Script" uid="uid://cb3h7nhimt3vk" path="res://scripts/blocks/platform_block.gd" id="1_vdhsj"]
+[ext_resource type="Texture2D" uid="uid://clnkvmiwo360f" path="res://assets/sprites/large/platform.png" id="2_7saws"]
+[ext_resource type="Script" uid="uid://djr8o4qvcs01e" path="res://scripts/anim_sprite.gd" id="3_fr5na"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5baps"]
+size = Vector2(38, 20)
+
+[node name="PlatformBlock" type="Node2D" unique_id=1387258938]
+script = ExtResource("1_vdhsj")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1472935763]
+position = Vector2(0, 9)
+texture = ExtResource("2_7saws")
+centered = false
+script = ExtResource("3_fr5na")
+
+[node name="Body" type="AnimatableBody2D" parent="." unique_id=514530548]
+collision_mask = 0
+sync_to_physics = false
+
+[node name="Shape" type="CollisionShape2D" parent="Body" unique_id=937412591]
+position = Vector2(19, 19)
+shape = SubResource("RectangleShape2D_5baps")

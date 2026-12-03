@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://4xw52yghrdsj"]
+
+[ext_resource type="Script" uid="uid://dee4ixfsy73oa" path="res://scripts/blocks/swap_block.gd" id="1_on0h6"]
+[ext_resource type="Texture2D" uid="uid://dpcj2ibjt5v8l" path="res://assets/sprites/large/swap.png" id="2_cd5uu"]
+[ext_resource type="Script" uid="uid://djr8o4qvcs01e" path="res://scripts/anim_sprite.gd" id="3_qd32g"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5va5a"]
+size = Vector2(38, 38)
+
+[node name="SwapBlock" type="Node2D" unique_id=1406636447]
+script = ExtResource("1_on0h6")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1792770983]
+position = Vector2(19, 19)
+texture = ExtResource("2_cd5uu")
+script = ExtResource("3_qd32g")
+
+[node name="Trigger" type="Area2D" parent="." unique_id=1666601971]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+
+[node name="Shape" type="CollisionShape2D" parent="Trigger" unique_id=1700108312]
+position = Vector2(19, 19)
+shape = SubResource("RectangleShape2D_5va5a")

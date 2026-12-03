@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dgwh1rhje4mwd"]
+
+[ext_resource type="Script" uid="uid://cm7iq36n7t5se" path="res://scripts/blocks/portal_block.gd" id="1_xjwta"]
+[ext_resource type="Texture2D" uid="uid://4auspjs64wer" path="res://assets/sprites/large/block.png" id="2_4duq3"]
+[ext_resource type="Script" uid="uid://djr8o4qvcs01e" path="res://scripts/anim_sprite.gd" id="3_vesn2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qtd50"]
+size = Vector2(38, 38)
+
+[node name="PortalBlock" type="Node2D" unique_id=545960044]
+script = ExtResource("1_xjwta")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=674148726]
+modulate = Color(1, 1, 1, 0.9)
+texture = ExtResource("2_4duq3")
+centered = false
+script = ExtResource("3_vesn2")
+
+[node name="Trigger" type="Area2D" parent="." unique_id=171703000]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+
+[node name="Shape" type="CollisionShape2D" parent="Trigger" unique_id=727552766]
+position = Vector2(19, 19)
+shape = SubResource("RectangleShape2D_qtd50")

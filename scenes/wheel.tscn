@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://cuv0ru8up78kb"]
+
+[ext_resource type="Script" uid="uid://budoy3lmt1bws" path="res://scripts/wheel.gd" id="1_drh0d"]
+[ext_resource type="Texture2D" uid="uid://ci6jpvmom82uh" path="res://assets/sprites/large/wheel.png" id="2_gne1a"]
+[ext_resource type="Texture2D" uid="uid://d0m1y4gs1h225" path="res://assets/sprites/burst.png" id="3_3oduw"]
+[ext_resource type="Texture2D" uid="uid://cc7t4haqwb8ml" path="res://assets/sprites/wheel_mask.png" id="4_jchm1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hu43v"]
+radius = 17.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_br3ud"]
+radius = 17.0
+
+[node name="Wheel" type="CharacterBody2D" unique_id=1009240652]
+z_index = 2
+collision_layer = 4
+floor_max_angle = 0.872665
+floor_snap_length = 4.0
+safe_margin = 0.2
+script = ExtResource("1_drh0d")
+
+[node name="Shape" type="CollisionShape2D" parent="." unique_id=1946581710]
+shape = SubResource("CircleShape2D_hu43v")
+
+[node name="Sensor" type="Area2D" parent="." unique_id=18368720]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="Sensor" unique_id=460168031]
+shape = SubResource("CircleShape2D_br3ud")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1128555705]
+texture = ExtResource("2_gne1a")
+hframes = 6
+
+[node name="Burst" type="Sprite2D" parent="." unique_id=1648444166]
+visible = false
+scale = Vector2(2, 2)
+texture = ExtResource("3_3oduw")
+
+[node name="Flash" type="Sprite2D" parent="." unique_id=1537158778]
+visible = false
+z_index = 20
+texture = ExtResource("4_jchm1")

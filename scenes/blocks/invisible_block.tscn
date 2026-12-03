@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bfbiy03tq2nhi"]
+
+[ext_resource type="Script" uid="uid://craxodk677fxc" path="res://scripts/blocks/invisible_block.gd" id="1_lwfnu"]
+[ext_resource type="Texture2D" uid="uid://b3ionfn0iouyc" path="res://assets/sprites/large/invisible.png" id="2_7tdmw"]
+[ext_resource type="Script" uid="uid://djr8o4qvcs01e" path="res://scripts/anim_sprite.gd" id="3_vmixj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lcnkm"]
+size = Vector2(40, 40)
+
+[node name="InvisibleBlock" type="Node2D" unique_id=1494112492]
+script = ExtResource("1_lwfnu")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=932121578]
+visible = false
+texture = ExtResource("2_7tdmw")
+centered = false
+hframes = 8
+script = ExtResource("3_vmixj")
+
+[node name="Body" type="StaticBody2D" parent="." unique_id=783532581]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Body" unique_id=1656683538]
+position = Vector2(20, 20)
+shape = SubResource("RectangleShape2D_lcnkm")

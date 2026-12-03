@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://b3jniy6iaayd4"]
+
+[ext_resource type="Script" path="res://scripts/ui/flat_button.gd" id="1_3owqk"]
+
+[node name="FlatButton" type="Button" unique_id=335582556]
+focus_mode = 0
+mouse_default_cursor_shape = 2
+text = "Button"
+alignment = 0
+script = ExtResource("1_3owqk")
+
+[node name="Accent" type="ColorRect" parent="." unique_id=402628946]
+layout_mode = 0
+mouse_filter = 2

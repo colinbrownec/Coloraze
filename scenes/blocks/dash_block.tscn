@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cfulfc7fnn4o2"]
+
+[ext_resource type="Script" uid="uid://dp8vgqwm4sslh" path="res://scripts/blocks/dash_block.gd" id="1_14sed"]
+[ext_resource type="Texture2D" uid="uid://dl3xbkfbbtp3i" path="res://assets/sprites/large/dash.png" id="2_q0ye2"]
+[ext_resource type="Script" uid="uid://djr8o4qvcs01e" path="res://scripts/anim_sprite.gd" id="3_wqfia"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0pdib"]
+size = Vector2(40, 40)
+
+[node name="DashBlock" type="Node2D" unique_id=360910644]
+script = ExtResource("1_14sed")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=80242392]
+texture = ExtResource("2_q0ye2")
+centered = false
+hframes = 4
+script = ExtResource("3_wqfia")
+
+[node name="Body" type="StaticBody2D" parent="." unique_id=141175909]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Body" unique_id=750311020]
+position = Vector2(20, 20)
+shape = SubResource("RectangleShape2D_0pdib")

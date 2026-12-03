@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dbjmlcimj8eif"]
+
+[ext_resource type="Script" uid="uid://c7kx3yqecihjq" path="res://scripts/blocks/broken_block.gd" id="1_rto2a"]
+[ext_resource type="Texture2D" uid="uid://b4cs75psbswkq" path="res://assets/sprites/large/broken.png" id="2_17bql"]
+[ext_resource type="Script" uid="uid://djr8o4qvcs01e" path="res://scripts/anim_sprite.gd" id="3_ufode"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ywsps"]
+size = Vector2(40, 40)
+
+[node name="BrokenBlock" type="Node2D" unique_id=1451988552]
+script = ExtResource("1_rto2a")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=528118314]
+texture = ExtResource("2_17bql")
+centered = false
+hframes = 9
+script = ExtResource("3_ufode")
+
+[node name="Body" type="StaticBody2D" parent="." unique_id=1946231041]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Body" unique_id=178405750]
+position = Vector2(20, 20)
+shape = SubResource("RectangleShape2D_ywsps")

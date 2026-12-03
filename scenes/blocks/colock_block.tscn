@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://ml31jolnnxce"]
+
+[ext_resource type="Script" uid="uid://cfpawwtvhq0nf" path="res://scripts/blocks/colock_block.gd" id="1_w0kew"]
+[ext_resource type="Texture2D" uid="uid://donfeorogspnd" path="res://assets/sprites/large/colock.png" id="2_xln13"]
+[ext_resource type="Script" uid="uid://djr8o4qvcs01e" path="res://scripts/anim_sprite.gd" id="3_rwku2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1enft"]
+size = Vector2(40, 40)
+
+[node name="ColockBlock" type="Node2D" unique_id=609793165]
+script = ExtResource("1_w0kew")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=414830938]
+texture = ExtResource("2_xln13")
+centered = false
+hframes = 6
+script = ExtResource("3_rwku2")
+
+[node name="Body" type="StaticBody2D" parent="." unique_id=1919949832]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Body" unique_id=309258888]
+position = Vector2(20, 20)
+shape = SubResource("RectangleShape2D_1enft")

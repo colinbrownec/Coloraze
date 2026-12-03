@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://ccl816ro6f3c7"]
+
+[ext_resource type="Script" uid="uid://bgoa63qvk8ucm" path="res://scripts/blocks/ice_block.gd" id="1_82uxn"]
+[ext_resource type="Texture2D" uid="uid://v5lxlb0u5awr" path="res://assets/sprites/large/ice.png" id="2_ahbt4"]
+[ext_resource type="Script" uid="uid://djr8o4qvcs01e" path="res://scripts/anim_sprite.gd" id="3_s4j6d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pkdmg"]
+size = Vector2(40, 40)
+
+[node name="IceBlock" type="Node2D" unique_id=773972403]
+script = ExtResource("1_82uxn")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=95773934]
+texture = ExtResource("2_ahbt4")
+centered = false
+hframes = 6
+script = ExtResource("3_s4j6d")
+
+[node name="Body" type="StaticBody2D" parent="." unique_id=675917100]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Body" unique_id=435945843]
+position = Vector2(20, 20)
+shape = SubResource("RectangleShape2D_pkdmg")

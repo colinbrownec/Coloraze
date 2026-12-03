@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bhvbardh6ocsg"]
+
+[ext_resource type="Script" uid="uid://5jr2vgc53kfb" path="res://scripts/blocks/bumper_block.gd" id="1_0sm7y"]
+[ext_resource type="Texture2D" uid="uid://nuthtxklc3i1" path="res://assets/sprites/large/bumper.png" id="2_v6cn5"]
+[ext_resource type="Script" uid="uid://djr8o4qvcs01e" path="res://scripts/anim_sprite.gd" id="3_3myai"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2podg"]
+size = Vector2(40, 40)
+
+[node name="BumperBlock" type="Node2D" unique_id=1127723370]
+script = ExtResource("1_0sm7y")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=2111803611]
+position = Vector2(19, 19)
+texture = ExtResource("2_v6cn5")
+hframes = 3
+script = ExtResource("3_3myai")
+
+[node name="Body" type="StaticBody2D" parent="." unique_id=26432869]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Body" unique_id=1228899684]
+position = Vector2(20, 20)
+shape = SubResource("RectangleShape2D_2podg")

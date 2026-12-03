@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://yc7u5do4kyrj"]
+
+[ext_resource type="Script" uid="uid://cmqljlh4ft104" path="res://scripts/blocks/key_block.gd" id="1_q5vb2"]
+[ext_resource type="Texture2D" uid="uid://xtvn7um2cy3h" path="res://assets/sprites/large/key.png" id="2_vvfpr"]
+[ext_resource type="Script" uid="uid://djr8o4qvcs01e" path="res://scripts/anim_sprite.gd" id="3_35o4e"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ovwto"]
+size = Vector2(14, 34)
+
+[node name="KeyBlock" type="Node2D" unique_id=1817347795]
+z_index = 1
+script = ExtResource("1_q5vb2")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1424629639]
+position = Vector2(12, 2)
+texture = ExtResource("2_vvfpr")
+centered = false
+script = ExtResource("3_35o4e")
+
+[node name="Trigger" type="Area2D" parent="." unique_id=450069914]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+
+[node name="Shape" type="CollisionShape2D" parent="Trigger" unique_id=505122827]
+position = Vector2(19, 19)
+shape = SubResource("RectangleShape2D_ovwto")

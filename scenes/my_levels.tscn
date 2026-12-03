@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://d2ibrji8q8uot"]
+
+[ext_resource type="Script" uid="uid://8m8p3mhecvi4" path="res://scripts/ui/my_levels.gd" id="1_4vtfo"]
+[ext_resource type="Script" uid="uid://c1sigme5bncee" path="res://scripts/fx/tiles.gd" id="2_13dgk"]
+[ext_resource type="Script" uid="uid://da6sex2gav8eo" path="res://scripts/ui/logo.gd" id="3_2rsvd"]
+[ext_resource type="PackedScene" uid="uid://b3jniy6iaayd4" path="res://scenes/ui/flat_button.tscn" id="4_o18bi"]
+
+[node name="MyLevelsScreen" type="Node2D" unique_id=1534879668]
+script = ExtResource("1_4vtfo")
+
+[node name="Tiles" type="Node2D" parent="." unique_id=339955909]
+script = ExtResource("2_13dgk")
+
+[node name="Logo" type="Node2D" parent="." unique_id=158235870]
+position = Vector2(15, 13)
+script = ExtResource("3_2rsvd")
+
+[node name="Panel" type="ColorRect" parent="." unique_id=1804611433]
+offset_left = 30.0
+offset_top = 57.0
+offset_right = 610.0
+offset_bottom = 409.0
+color = Color(0.819608, 0.239216, 1, 0.2)
+
+[node name="Clip" type="Control" parent="." unique_id=1068535160]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 0
+offset_top = 57.0
+offset_right = 640.0
+offset_bottom = 409.0
+
+[node name="Pages" type="Node2D" parent="Clip" unique_id=1600875031]
+position = Vector2(0, -57)
+
+[node name="Prev" parent="." unique_id=335582556 instance=ExtResource("4_o18bi")]
+custom_minimum_size = Vector2(30, 352)
+offset_top = 57.0
+offset_right = 18.0
+offset_bottom = 110.0
+theme_override_font_sizes/font_size = 32
+text = "<"
+alignment = 1
+
+[node name="Next" parent="." unique_id=36060294 instance=ExtResource("4_o18bi")]
+custom_minimum_size = Vector2(30, 352)
+offset_left = 610.0
+offset_top = 57.0
+offset_right = 628.0
+offset_bottom = 110.0
+theme_override_font_sizes/font_size = 32
+text = ">"
+alignment = 1
+
+[node name="Title" type="Label" parent="." unique_id=1672022805]
+offset_left = 220.0
+offset_top = 10.0
+offset_right = 221.0
+offset_bottom = 33.0
+theme_override_font_sizes/font_size = 32
+text = "My Levels"
+
+[node name="Info" type="Label" parent="." unique_id=53082439]
+offset_left = 30.0
+offset_top = 420.0
+offset_right = 500.0
+offset_bottom = 460.0
+autowrap_mode = 3
+
+[node name="Back" parent="." unique_id=1933370306 instance=ExtResource("4_o18bi")]
+offset_left = 520.0
+offset_top = 420.0
+offset_right = 565.0
+offset_bottom = 462.0
+theme_override_font_sizes/font_size = 24
+text = "Back"

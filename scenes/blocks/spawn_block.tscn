@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://casuvwin033j"]
+
+[ext_resource type="Script" uid="uid://d2iif3l2qi7wv" path="res://scripts/blocks/spawn_block.gd" id="1_6pw8y"]
+[ext_resource type="Texture2D" uid="uid://dpeuf5hjaeifw" path="res://assets/sprites/large/spawn.png" id="2_mm6px"]
+[ext_resource type="Script" uid="uid://djr8o4qvcs01e" path="res://scripts/anim_sprite.gd" id="3_yh7ek"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_273hn"]
+size = Vector2(38, 38)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ewono"]
+size = Vector2(40, 40)
+
+[node name="SpawnBlock" type="Node2D" unique_id=858515014]
+script = ExtResource("1_6pw8y")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1680824961]
+texture = ExtResource("2_mm6px")
+centered = false
+hframes = 8
+script = ExtResource("3_yh7ek")
+
+[node name="Trigger" type="Area2D" parent="." unique_id=1197541386]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+
+[node name="Shape" type="CollisionShape2D" parent="Trigger" unique_id=1819420352]
+position = Vector2(19, 19)
+shape = SubResource("RectangleShape2D_273hn")
+
+[node name="Body" type="StaticBody2D" parent="." unique_id=22216490]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Body" unique_id=699271985]
+position = Vector2(20, 20)
+shape = SubResource("RectangleShape2D_ewono")
+disabled = true

@@ -1,0 +1,127 @@
+[gd_scene format=3 uid="uid://bh4fn3apyujyb"]
+
+[ext_resource type="Script" uid="uid://bpjbq28sq4y6d" path="res://scripts/ui/level_select.gd" id="1_4nqmc"]
+[ext_resource type="Script" uid="uid://c1sigme5bncee" path="res://scripts/fx/tiles.gd" id="2_7plkq"]
+[ext_resource type="Script" uid="uid://da6sex2gav8eo" path="res://scripts/ui/logo.gd" id="3_ckc44"]
+[ext_resource type="PackedScene" uid="uid://b3jniy6iaayd4" path="res://scenes/ui/flat_button.tscn" id="4_o2xx4"]
+[ext_resource type="Texture2D" uid="uid://bibebnif60hux" path="res://ui/medal_gold.tres" id="5_htctk"]
+[ext_resource type="Texture2D" uid="uid://cq511eitslwt2" path="res://ui/medal_silver.tres" id="6_s6tf7"]
+[ext_resource type="Texture2D" uid="uid://ct5gk3srgefma" path="res://ui/medal_bronze.tres" id="7_u4mbh"]
+
+[node name="LevelSelectScreen" type="Node2D" unique_id=1152478492]
+script = ExtResource("1_4nqmc")
+
+[node name="Tiles" type="Node2D" parent="." unique_id=670245932]
+script = ExtResource("2_7plkq")
+
+[node name="Logo" type="Node2D" parent="." unique_id=848245522]
+position = Vector2(15, 13)
+script = ExtResource("3_ckc44")
+
+[node name="Panel" type="ColorRect" parent="." unique_id=454036449]
+offset_left = 30.0
+offset_top = 57.0
+offset_right = 610.0
+offset_bottom = 409.0
+color = Color(0.211765, 0.658824, 0.870588, 0.25)
+
+[node name="Clip" type="Control" parent="." unique_id=862559211]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 0
+offset_top = 57.0
+offset_right = 640.0
+offset_bottom = 409.0
+
+[node name="Pages" type="Node2D" parent="Clip" unique_id=754864410]
+position = Vector2(0, -57)
+
+[node name="Prev" parent="." unique_id=335582556 instance=ExtResource("4_o2xx4")]
+custom_minimum_size = Vector2(30, 352)
+offset_top = 57.0
+offset_right = 18.0
+offset_bottom = 110.0
+theme_override_font_sizes/font_size = 32
+text = "<"
+alignment = 1
+
+[node name="Next" parent="." unique_id=866411079 instance=ExtResource("4_o2xx4")]
+custom_minimum_size = Vector2(30, 352)
+offset_left = 610.0
+offset_top = 57.0
+offset_right = 628.0
+offset_bottom = 110.0
+theme_override_font_sizes/font_size = 32
+text = ">"
+alignment = 1
+
+[node name="Medals" type="HBoxContainer" parent="." unique_id=2098195446]
+offset_left = 400.0
+offset_top = 14.0
+offset_right = 400.0
+offset_bottom = 14.0
+theme_override_constants/separation = 6
+
+[node name="GoldIcon" type="TextureRect" parent="Medals" unique_id=1395987329]
+custom_minimum_size = Vector2(16, 28)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("5_htctk")
+expand_mode = 1
+
+[node name="GoldCount" type="Label" parent="Medals" unique_id=1361168071]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "0  "
+
+[node name="SilverIcon" type="TextureRect" parent="Medals" unique_id=1085017733]
+custom_minimum_size = Vector2(16, 28)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("6_s6tf7")
+expand_mode = 1
+
+[node name="SilverCount" type="Label" parent="Medals" unique_id=1427007196]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "0  "
+
+[node name="BronzeIcon" type="TextureRect" parent="Medals" unique_id=1972185055]
+custom_minimum_size = Vector2(16, 28)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("7_u4mbh")
+expand_mode = 1
+
+[node name="BronzeCount" type="Label" parent="Medals" unique_id=860645374]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "0  "
+
+[node name="Info" type="Label" parent="." unique_id=809873564]
+offset_left = 30.0
+offset_top = 416.0
+offset_right = 450.0
+offset_bottom = 439.0
+
+[node name="Times" type="Label" parent="." unique_id=1967262704]
+offset_left = 30.0
+offset_top = 438.0
+offset_right = 450.0
+offset_bottom = 461.0
+
+[node name="MyLevels" parent="." unique_id=1568947368 instance=ExtResource("4_o2xx4")]
+offset_left = 215.0
+offset_top = 14.0
+offset_right = 299.0
+offset_bottom = 45.0
+theme_override_font_sizes/font_size = 16
+text = "My Levels"
+
+[node name="Back" parent="." unique_id=1714337179 instance=ExtResource("4_o2xx4")]
+offset_left = 520.0
+offset_top = 420.0
+offset_right = 565.0
+offset_bottom = 462.0
+theme_override_font_sizes/font_size = 24
+text = "Back"

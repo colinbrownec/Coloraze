@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://0wb5nxm1o4dr"]
+
+[ext_resource type="Script" uid="uid://bokfbarl56ivo" path="res://scripts/blocks/lock_block.gd" id="1_gs7bj"]
+[ext_resource type="Texture2D" uid="uid://bg4cqt3roecxb" path="res://assets/sprites/large/lock.png" id="2_ogumy"]
+[ext_resource type="Script" uid="uid://djr8o4qvcs01e" path="res://scripts/anim_sprite.gd" id="3_p7i43"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2xydo"]
+size = Vector2(26, 32)
+
+[node name="LockBlock" type="Node2D" unique_id=1537795739]
+script = ExtResource("1_gs7bj")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1222619444]
+position = Vector2(6, 2)
+texture = ExtResource("2_ogumy")
+centered = false
+hframes = 2
+script = ExtResource("3_p7i43")
+
+[node name="Body" type="StaticBody2D" parent="." unique_id=1231180790]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Body" unique_id=474154195]
+position = Vector2(19, 18)
+shape = SubResource("RectangleShape2D_2xydo")

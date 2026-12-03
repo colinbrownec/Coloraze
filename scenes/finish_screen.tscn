@@ -1,0 +1,184 @@
+[gd_scene format=3 uid="uid://p8porauhxbwy"]
+
+[ext_resource type="Script" uid="uid://phkv856xc1yd" path="res://scripts/ui/finish_screen.gd" id="1_uhsni"]
+[ext_resource type="Script" uid="uid://c1sigme5bncee" path="res://scripts/fx/tiles.gd" id="2_yoc2w"]
+[ext_resource type="Texture2D" uid="uid://bibebnif60hux" path="res://ui/medal_gold.tres" id="3_sgtem"]
+[ext_resource type="Texture2D" uid="uid://cq511eitslwt2" path="res://ui/medal_silver.tres" id="4_kkl24"]
+[ext_resource type="Texture2D" uid="uid://ct5gk3srgefma" path="res://ui/medal_bronze.tres" id="5_5x4pq"]
+[ext_resource type="PackedScene" uid="uid://b3jniy6iaayd4" path="res://scenes/ui/flat_button.tscn" id="6_gq22c"]
+
+[node name="FinishScreen" type="Node2D" unique_id=1693649981]
+script = ExtResource("1_uhsni")
+
+[node name="Tiles" type="Node2D" parent="." unique_id=521675650]
+script = ExtResource("2_yoc2w")
+
+[node name="TitlePanel" type="ColorRect" parent="." unique_id=466784616]
+offset_left = -470.0
+offset_top = 20.0
+offset_right = -10.0
+offset_bottom = 76.0
+color = Color(0.109804, 0.658824, 0.211765, 0.8)
+
+[node name="Label" type="Label" parent="TitlePanel" unique_id=1428507056]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 6.0
+offset_right = 31.0
+offset_bottom = 29.0
+theme_override_font_sizes/font_size = 40
+text = "Level Complete!"
+
+[node name="TimePanel" type="ColorRect" parent="." unique_id=1478066579]
+offset_left = -470.0
+offset_top = 100.0
+offset_right = -90.0
+offset_bottom = 148.0
+color = Color(0.211765, 0.658824, 0.870588, 0.8)
+
+[node name="Label" type="Label" parent="TimePanel" unique_id=1873477591]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 6.0
+offset_right = 31.0
+offset_bottom = 29.0
+theme_override_font_sizes/font_size = 32
+text = "Time: 0:00.00"
+
+[node name="LevelName" type="Label" parent="." unique_id=1837534307]
+offset_left = 20.0
+offset_top = 74.0
+offset_right = 21.0
+offset_bottom = 97.0
+
+[node name="Medal" type="TextureRect" parent="." unique_id=133146057]
+visible = false
+custom_minimum_size = Vector2(24, 42)
+offset_left = 320.0
+offset_top = 106.0
+offset_right = 344.0
+offset_bottom = 148.0
+mouse_filter = 2
+texture = ExtResource("3_sgtem")
+expand_mode = 1
+
+[node name="NewBest" type="Label" parent="." unique_id=2038468252]
+visible = false
+offset_left = 20.0
+offset_top = 150.0
+offset_right = 21.0
+offset_bottom = 173.0
+theme_override_colors/font_color = Color(1, 0.823529, 0, 1)
+text = "new best!"
+
+[node name="Best" type="Label" parent="." unique_id=225815647]
+visible = false
+offset_left = 40.0
+offset_top = 200.0
+offset_right = 41.0
+offset_bottom = 223.0
+theme_override_font_sizes/font_size = 24
+
+[node name="Gold" type="HBoxContainer" parent="." unique_id=426764071]
+offset_left = 40.0
+offset_top = 200.0
+offset_right = 40.0
+offset_bottom = 200.0
+theme_override_constants/separation = 16
+
+[node name="Icon" type="TextureRect" parent="Gold" unique_id=2118538612]
+custom_minimum_size = Vector2(32, 56)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_sgtem")
+expand_mode = 1
+
+[node name="Time" type="Label" parent="Gold" unique_id=270055678]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "- 0:00.00"
+
+[node name="Silver" type="HBoxContainer" parent="." unique_id=1127091947]
+offset_left = 40.0
+offset_top = 277.0
+offset_right = 40.0
+offset_bottom = 277.0
+theme_override_constants/separation = 16
+
+[node name="Icon" type="TextureRect" parent="Silver" unique_id=262456973]
+custom_minimum_size = Vector2(32, 56)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("4_kkl24")
+expand_mode = 1
+
+[node name="Time" type="Label" parent="Silver" unique_id=2006302843]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "- 0:00.00"
+
+[node name="Bronze" type="HBoxContainer" parent="." unique_id=1283042762]
+offset_left = 40.0
+offset_top = 354.0
+offset_right = 40.0
+offset_bottom = 354.0
+theme_override_constants/separation = 16
+
+[node name="Icon" type="TextureRect" parent="Bronze" unique_id=1227525757]
+custom_minimum_size = Vector2(32, 56)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("5_5x4pq")
+expand_mode = 1
+
+[node name="Time" type="Label" parent="Bronze" unique_id=2084683991]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "- 0:00.00"
+
+[node name="Continue" parent="." unique_id=335582556 instance=ExtResource("6_gq22c")]
+visible = false
+custom_minimum_size = Vector2(260, 0)
+offset_left = 360.0
+offset_top = 200.0
+offset_right = 439.0
+offset_bottom = 263.0
+theme_override_font_sizes/font_size = 40
+text = "Continue"
+
+[node name="Retry" parent="." unique_id=1941359701 instance=ExtResource("6_gq22c")]
+visible = false
+custom_minimum_size = Vector2(260, 0)
+offset_left = 360.0
+offset_top = 200.0
+offset_right = 410.0
+offset_bottom = 253.0
+theme_override_font_sizes/font_size = 32
+text = "Retry"
+
+[node name="Edit" parent="." unique_id=541090106 instance=ExtResource("6_gq22c")]
+visible = false
+custom_minimum_size = Vector2(260, 0)
+offset_left = 360.0
+offset_top = 200.0
+offset_right = 398.0
+offset_bottom = 253.0
+theme_override_font_sizes/font_size = 32
+text = "Edit"
+
+[node name="Back" parent="." unique_id=1338041039 instance=ExtResource("6_gq22c")]
+visible = false
+custom_minimum_size = Vector2(260, 0)
+offset_left = 360.0
+offset_top = 200.0
+offset_right = 405.0
+offset_bottom = 253.0
+theme_override_font_sizes/font_size = 32
+text = "Back"
+
+[node name="Hint" type="Label" parent="." unique_id=778650884]
+offset_left = 300.0
+offset_top = 440.0
+offset_right = 301.0
+offset_bottom = 463.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.5)

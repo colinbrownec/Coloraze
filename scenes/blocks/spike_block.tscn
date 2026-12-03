@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://dd4omu3fixf06"]
+
+[ext_resource type="Script" uid="uid://cj5nvqijt11ma" path="res://scripts/blocks/spike_block.gd" id="1_wgyih"]
+[ext_resource type="Texture2D" uid="uid://cpdeb6c4ibtod" path="res://assets/sprites/large/spike.png" id="2_xnlig"]
+[ext_resource type="Script" uid="uid://djr8o4qvcs01e" path="res://scripts/anim_sprite.gd" id="3_0wpl4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0fndc"]
+size = Vector2(34, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3j3lb"]
+size = Vector2(16, 34)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wnfsy"]
+radius = 12.0
+
+[node name="SpikeBlock" type="Node2D" unique_id=2113387860]
+script = ExtResource("1_wgyih")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1288260274]
+texture = ExtResource("2_xnlig")
+centered = false
+hframes = 3
+script = ExtResource("3_0wpl4")
+
+[node name="Trigger" type="Area2D" parent="." unique_id=801764809]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+
+[node name="Shape" type="CollisionShape2D" parent="Trigger" unique_id=2020562787]
+position = Vector2(19, 19)
+shape = SubResource("RectangleShape2D_0fndc")
+
+[node name="Shape2" type="CollisionShape2D" parent="Trigger" unique_id=561329120]
+position = Vector2(19, 19)
+shape = SubResource("RectangleShape2D_3j3lb")
+
+[node name="Shape3" type="CollisionShape2D" parent="Trigger" unique_id=2061270636]
+position = Vector2(19, 19)
+shape = SubResource("CircleShape2D_wnfsy")

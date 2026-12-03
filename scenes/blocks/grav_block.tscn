@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bnj0skngpgcdp"]
+
+[ext_resource type="Script" uid="uid://cpdaqxew345jf" path="res://scripts/blocks/grav_block.gd" id="1_l0lkr"]
+[ext_resource type="Texture2D" uid="uid://4auspjs64wer" path="res://assets/sprites/large/block.png" id="2_rod3l"]
+[ext_resource type="Script" uid="uid://djr8o4qvcs01e" path="res://scripts/anim_sprite.gd" id="3_3qjgg"]
+[ext_resource type="Texture2D" uid="uid://c2s1beggbcdnb" path="res://assets/sprites/large/gravarrow.png" id="4_wen86"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m2vqn"]
+size = Vector2(30, 30)
+
+[node name="GravBlock" type="Node2D" unique_id=12379070]
+script = ExtResource("1_l0lkr")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1197620672]
+modulate = Color(1, 1, 1, 0.5)
+texture = ExtResource("2_rod3l")
+centered = false
+script = ExtResource("3_3qjgg")
+
+[node name="Arrow" type="Sprite2D" parent="." unique_id=1978562669]
+position = Vector2(19, 19)
+texture = ExtResource("4_wen86")
+
+[node name="Trigger" type="Area2D" parent="." unique_id=1702171817]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+
+[node name="Shape" type="CollisionShape2D" parent="Trigger" unique_id=708435429]
+position = Vector2(20, 20)
+shape = SubResource("RectangleShape2D_m2vqn")

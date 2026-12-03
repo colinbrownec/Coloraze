@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://223bxa06xxx1"]
+
+[ext_resource type="Script" uid="uid://cv0eq4ua6dorc" path="res://scripts/blocks/boost_block.gd" id="1_kkbyy"]
+[ext_resource type="Texture2D" uid="uid://hov3mji2g47q" path="res://assets/sprites/large/boost.png" id="2_y6qxn"]
+[ext_resource type="Script" uid="uid://djr8o4qvcs01e" path="res://scripts/anim_sprite.gd" id="3_5bu5a"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1evsw"]
+size = Vector2(40, 40)
+
+[node name="BoostBlock" type="Node2D" unique_id=1756301661]
+script = ExtResource("1_kkbyy")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1982377548]
+texture = ExtResource("2_y6qxn")
+centered = false
+hframes = 6
+script = ExtResource("3_5bu5a")
+
+[node name="Body" type="StaticBody2D" parent="." unique_id=74218988]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Body" unique_id=630629770]
+position = Vector2(20, 20)
+shape = SubResource("RectangleShape2D_1evsw")
+one_way_collision = true

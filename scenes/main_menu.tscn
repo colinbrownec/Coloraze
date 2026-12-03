@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://33xty3taopx"]
+
+[ext_resource type="Script" uid="uid://bu6p684vnnxxd" path="res://scripts/ui/main_menu.gd" id="1_oa1go"]
+[ext_resource type="Script" uid="uid://c1sigme5bncee" path="res://scripts/fx/tiles.gd" id="2_tbmy8"]
+[ext_resource type="Script" uid="uid://da6sex2gav8eo" path="res://scripts/ui/logo.gd" id="3_jk1qb"]
+[ext_resource type="PackedScene" uid="uid://b3jniy6iaayd4" path="res://scenes/ui/flat_button.tscn" id="4_5dd4i"]
+[ext_resource type="Texture2D" uid="uid://bibebnif60hux" path="res://ui/medal_gold.tres" id="5_lgwnu"]
+[ext_resource type="Texture2D" uid="uid://cq511eitslwt2" path="res://ui/medal_silver.tres" id="6_flqon"]
+[ext_resource type="Texture2D" uid="uid://ct5gk3srgefma" path="res://ui/medal_bronze.tres" id="7_rcqid"]
+
+[node name="MainMenuScreen" type="Node2D" unique_id=1799210081]
+script = ExtResource("1_oa1go")
+
+[node name="Tiles" type="Node2D" parent="." unique_id=199085685]
+script = ExtResource("2_tbmy8")
+
+[node name="Logo" type="Node2D" parent="." unique_id=1062579843]
+position = Vector2(131, 28)
+scale = Vector2(2, 2)
+script = ExtResource("3_jk1qb")
+
+[node name="Play" parent="." unique_id=335582556 instance=ExtResource("4_5dd4i")]
+custom_minimum_size = Vector2(530, 60)
+offset_left = 640.0
+offset_top = 115.0
+offset_right = 681.0
+offset_bottom = 178.0
+theme_override_font_sizes/font_size = 40
+text = "Play"
+
+[node name="Make" parent="." unique_id=1423106053 instance=ExtResource("4_5dd4i")]
+custom_minimum_size = Vector2(460, 60)
+offset_left = 640.0
+offset_top = 195.0
+offset_right = 691.0
+offset_bottom = 258.0
+theme_override_font_sizes/font_size = 40
+text = "Make"
+
+[node name="Quit" parent="." unique_id=58009473 instance=ExtResource("4_5dd4i")]
+custom_minimum_size = Vector2(390, 60)
+offset_left = 640.0
+offset_top = 275.0
+offset_right = 682.0
+offset_bottom = 338.0
+theme_override_font_sizes/font_size = 40
+text = "Quit"
+
+[node name="Percent" type="Label" parent="." unique_id=288721051]
+offset_left = 470.0
+offset_top = 380.0
+offset_right = 630.0
+offset_bottom = 435.0
+theme_override_font_sizes/font_size = 40
+text = "0%"
+horizontal_alignment = 1
+
+[node name="Complete" type="Label" parent="." unique_id=717663647]
+offset_left = 470.0
+offset_top = 420.0
+offset_right = 630.0
+offset_bottom = 443.0
+text = "complete"
+horizontal_alignment = 1
+
+[node name="Gold" type="HBoxContainer" parent="." unique_id=1342290215]
+offset_left = -150.0
+offset_top = 249.0
+offset_right = -150.0
+offset_bottom = 249.0
+theme_override_constants/separation = 12
+
+[node name="Icon" type="TextureRect" parent="Gold" unique_id=1702290462]
+custom_minimum_size = Vector2(32, 56)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("5_lgwnu")
+expand_mode = 1
+
+[node name="Count" type="Label" parent="Gold" unique_id=931463360]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "× 0"
+
+[node name="Silver" type="HBoxContainer" parent="." unique_id=2034561930]
+offset_left = -150.0
+offset_top = 319.0
+offset_right = -150.0
+offset_bottom = 319.0
+theme_override_constants/separation = 12
+
+[node name="Icon" type="TextureRect" parent="Silver" unique_id=30052169]
+custom_minimum_size = Vector2(32, 56)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("6_flqon")
+expand_mode = 1
+
+[node name="Count" type="Label" parent="Silver" unique_id=1370754689]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "× 0"
+
+[node name="Bronze" type="HBoxContainer" parent="." unique_id=1648789573]
+offset_left = -150.0
+offset_top = 389.0
+offset_right = -150.0
+offset_bottom = 389.0
+theme_override_constants/separation = 12
+
+[node name="Icon" type="TextureRect" parent="Bronze" unique_id=1310474930]
+custom_minimum_size = Vector2(32, 56)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("7_rcqid")
+expand_mode = 1
+
+[node name="Count" type="Label" parent="Bronze" unique_id=873501214]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "× 0"

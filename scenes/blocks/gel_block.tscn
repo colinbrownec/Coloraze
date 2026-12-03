@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://c3n04d5fckbir"]
+
+[ext_resource type="Script" uid="uid://c6k782gduwkm" path="res://scripts/blocks/gel_block.gd" id="1_y6bn5"]
+[ext_resource type="Texture2D" uid="uid://d4nodcnrqkam0" path="res://assets/sprites/large/gel.png" id="2_gteaj"]
+[ext_resource type="Script" uid="uid://djr8o4qvcs01e" path="res://scripts/anim_sprite.gd" id="3_3gjnb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mjgu1"]
+size = Vector2(40, 40)
+
+[node name="GelBlock" type="Node2D" unique_id=2131227483]
+script = ExtResource("1_y6bn5")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1559071244]
+position = Vector2(19, 19)
+texture = ExtResource("2_gteaj")
+hframes = 5
+script = ExtResource("3_3gjnb")
+
+[node name="Body" type="StaticBody2D" parent="." unique_id=305509398]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Body" unique_id=219123915]
+position = Vector2(20, 20)
+shape = SubResource("RectangleShape2D_mjgu1")

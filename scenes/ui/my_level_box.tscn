@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://b3tp76f8txuuo"]
+
+[ext_resource type="Script" uid="uid://dccwgjff68tvx" path="res://scripts/ui/level_preview.gd" id="1_iimin"]
+[ext_resource type="PackedScene" uid="uid://b3jniy6iaayd4" path="res://scenes/ui/flat_button.tscn" id="2_vku86"]
+
+[node name="MyLevelBox" type="Button" unique_id=1325931706]
+custom_minimum_size = Vector2(104, 104)
+offset_right = 104.0
+offset_bottom = 104.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+
+[node name="Preview" type="Control" parent="." unique_id=1819629331]
+anchors_preset = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 6.0
+offset_bottom = 6.0
+script = ExtResource("1_iimin")
+
+[node name="Strip" type="ColorRect" parent="." unique_id=1442118490]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 76.0
+offset_right = 98.0
+offset_bottom = 98.0
+mouse_filter = 2
+color = Color(0.235294, 0.235294, 0.235294, 0.75)
+
+[node name="Name" type="Label" parent="." unique_id=1322055519]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 78.0
+offset_right = 96.0
+offset_bottom = 101.0
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="NoWheel" type="Label" parent="." unique_id=1830476785]
+visible = false
+layout_mode = 0
+offset_left = 8.0
+offset_top = 30.0
+offset_right = 96.0
+offset_bottom = 53.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.5)
+text = "no wheel"
+horizontal_alignment = 1
+
+[node name="NewLevel" type="Label" parent="." unique_id=194594762]
+visible = false
+layout_mode = 0
+offset_right = 104.0
+offset_bottom = 104.0
+text = "+
+New Level"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Edit" parent="." unique_id=335582556 instance=ExtResource("2_vku86")]
+visible = false
+layout_mode = 0
+offset_left = 56.0
+offset_top = 6.0
+offset_right = 94.0
+offset_bottom = 37.0
+theme_override_font_sizes/font_size = 16
+text = "edit"
+alignment = 1
