@@ -1,4 +1,4 @@
 .godot/
 *.tmp
-/export/
+/exports/
 __pycache__/
